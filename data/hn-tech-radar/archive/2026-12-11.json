@@ -1,0 +1,59 @@
+{
+  "researchDate": "2026-12-11",
+  "publicationDate": "2026-12-11",
+  "generatedTimestamp": "2026-12-11T17:14:00Z",
+  "lastUpdated": "2026-12-11T17:14:00Z",
+  "summary": "HN Tech Radar update for 2026-12-11. Key highlights: Evolution Strategies enable LLM fine-tuning without backpropagation, Texas data center overcapacity concerns, Chaos ransomware takedown linked to BlackSuit, Sony camera BootROM backdoor vulnerability, and ccbuild C++ build system using C++ for build scripts.",
+  "biggestDiscussions": [
+    {
+      "hnItemId": 50855968,
+      "title": "We May Not Need Backpropagation to Fine-Tune LLMs Anymore",
+      "hnLink": "https://news.ycombinator.com/item?id=50855968",
+      "sourceUrl": "https://arxiv.org/abs/2509.24372",
+      "area": "AI",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "ArXiv paper 'Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning' confirms ES can fine-tune full LLM parameters without backpropagation, outperforming RL methods in sample efficiency and stability."
+    },
+    {
+      "hnItemId": 50856058,
+      "title": "Majority of proposed data centres in Texas do not have customers",
+      "hnLink": "https://news.ycombinator.com/item?id=50856058",
+      "sourceUrl": "https://www.ft.com/content/e6e26762-735b-4501-adae-aa2a164eb914",
+      "area": "Cloud",
+      "verificationStatus": "PARTIALLY VERIFIED",
+      "confidence": "Medium",
+      "notes": "HN story exists and links to Financial Times article. FT article is paywalled/unverified directly; speculative data center overcapacity signal aligns with prior Texas grid discussions on HN."
+    },
+    {
+      "hnItemId": 50855930,
+      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+      "hnLink": "https://news.ycombinator.com/item?id=50855930",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "area": "Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "BleepingComputer article confirms German police seized Chaos ransomware infrastructure in November 2026 under 'Operation Checkmate', confirming link to BlackSuit/Royal ransomware group."
+    },
+    {
+      "hnItemId": 50855927,
+      "title": "Sony's Camera BootROM Backdoor",
+      "hnLink": "https://news.ycombinator.com/item?id=50855927",
+      "sourceUrl": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+      "area": "DevOps",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "David Buchanan's technical blog confirms Sony Alpha 7 IV has unauthenticated one-wire serial bootloader backdoor in BootROM, EOL kernel 4.9, no secure boot chain, and shared encryption keys across models."
+    },
+    {
+      "hnItemId": 50856041,
+      "title": "Show HN: [ccbuild] A C++ build system where your build scripts are C++",
+      "hnLink": "https://news.ycombinator.com/item?id=50856041",
+      "sourceUrl": "https://github.com/aniket-ray/ccbuild",
+      "area": "Developer Tools",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "GitHub repo exists with MIT license, uses Ninja backend, allows writing build scripts in C++ (build.cc) with type safety and IDE autocompletion. Early stage (7 stars, 40 open issues)."
+    }
+  ]
+}
