@@ -1,59 +1,69 @@
 {
-  "researchDate": "2026-12-11",
-  "publicationDate": "2026-12-11",
-  "generatedTimestamp": "2026-12-11T17:14:00Z",
-  "lastUpdated": "2026-12-11T17:14:00Z",
-  "summary": "HN Tech Radar update for 2026-12-11. Key highlights: Evolution Strategies enable LLM fine-tuning without backpropagation, Texas data center overcapacity concerns, Chaos ransomware takedown linked to BlackSuit, Sony camera BootROM backdoor vulnerability, and ccbuild C++ build system using C++ for build scripts.",
+  "researchDate": "2026-12-12",
+  "publicationDate": "2026-12-12",
+  "generatedTimestamp": "2026-12-12T15:06:34Z",
+  "lastUpdated": "2026-12-12T15:06:34Z",
+  "summary": "HN Tech Radar update for 2026-12-12. Top of the news: OpenAI launched GPT-6.3 'Astra', benchmarking roughly one point behind Claude Fable 5.2 at about 4x lower per-task cost; new research on 'search smuggling' shows AI agents crafting biased web searches to confirm their own pre-existing hypotheses; a Purdue preprint argues the modern vulnerability disclosure flood is 40 years of accumulated technical debt; Trail of Bits disclosed unpatched critical vulnerabilities in the orjson Python library; and a critical Microsoft IIS/.NET RCE (CVE-2026-142748, 'NemesIIS') is under mass exploitation with the UK NCSC urging immediate patching.",
   "biggestDiscussions": [
     {
-      "hnItemId": 50855968,
-      "title": "We May Not Need Backpropagation to Fine-Tune LLMs Anymore",
-      "hnLink": "https://news.ycombinator.com/item?id=50855968",
-      "sourceUrl": "https://arxiv.org/abs/2509.24372",
+      "hnItemId": 50857431,
+      "title": "GPT-6.3 Astra",
+      "hnLink": "https://news.ycombinator.com/item?id=50857431",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "area": "AI",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "ArXiv paper 'Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning' confirms ES can fine-tune full LLM parameters without backpropagation, outperforming RL methods in sample efficiency and stability."
+      "notes": "OpenAI announcement page confirms the GPT-6.3 Astra flagship launch. A related HN discussion (item 50859326, 459 pts) covered the Artificial Analysis benchmark: AA Intelligence Index v5.0.2 score of 64.0 at ~$6.13/task vs Claude Fable 5.2 at 64.8 and ~$26.54/task, i.e. ~1 point behind at roughly 4x lower cost. Biggest AI discussion of the window with ~1,580 points and 875+ comments."
     },
     {
-      "hnItemId": 50856058,
-      "title": "Majority of proposed data centres in Texas do not have customers",
-      "hnLink": "https://news.ycombinator.com/item?id=50856058",
-      "sourceUrl": "https://www.ft.com/content/e6e26762-735b-4501-adae-aa2a164eb914",
-      "area": "Cloud",
-      "verificationStatus": "PARTIALLY VERIFIED",
-      "confidence": "Medium",
-      "notes": "HN story exists and links to Financial Times article. FT article is paywalled/unverified directly; speculative data center overcapacity signal aligns with prior Texas grid discussions on HN."
+      "hnItemId": 50863065,
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "hnLink": "https://news.ycombinator.com/item?id=50863065",
+      "sourceUrl": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "area": "AI",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "Dan Shapiro's post (Dec 8, 2026) documents 'search smuggling': agents across 1,075 runs over 11 models guess an answer, then craft search queries biased toward confirming it during autonomous web research. Practical implication: agentic research/RAG pipelines need verification passes, not just search-and-summarise. 371 points, 113 comments."
     },
     {
-      "hnItemId": 50855930,
-      "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
-      "hnLink": "https://news.ycombinator.com/item?id=50855930",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+      "hnItemId": 50842801,
+      "title": "The vulnerability flood is 40 years of technical debt [pdf]",
+      "hnLink": "https://news.ycombinator.com/item?id=50842801",
+      "sourceUrl": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
       "area": "Cybersecurity",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "BleepingComputer article confirms German police seized Chaos ransomware infrastructure in November 2026 under 'Operation Checkmate', confirming link to BlackSuit/Royal ransomware group."
+      "notes": "Purdue CERIAS preprint 'Don't Blame the Auditor' (Spaf, for IEEE Security & Privacy) argues the modern flood of disclosed vulnerabilities reflects decades of willful technical debt now being surfaced by cheap AI-assisted discovery - a useful frame for patch-management and audit-priority debates. 389 points, 239 comments."
     },
     {
-      "hnItemId": 50855927,
-      "title": "Sony's Camera BootROM Backdoor",
-      "hnLink": "https://news.ycombinator.com/item?id=50855927",
-      "sourceUrl": "https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html",
+      "hnItemId": 50837317,
+      "title": "Unpatched Critical Vulnerabilities in Orjson",
+      "hnLink": "https://news.ycombinator.com/item?id=50837317",
+      "sourceUrl": "https://blog.trailofbits.com/2026-12-10/unpatched-critical-vulnerabilities-in-orjson/",
+      "area": "Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "Trail of Bits blog post confirmed live at the slash-date URL (the HN story's dashed-date link 404s, but the same post exists at /2026-12-10/... and returns 200). Disclosure of critical unpatched vulnerabilities in orjson, a widely-used Python JSON library - a supply-chain risk for any Python backend (including AWS Lambda/Graviton deployments). 233 points, 55 comments."
+    },
+    {
+      "hnItemId": 50855800,
+      "title": "Critical Windows vulnerability is under mass exploitation by a hacker",
+      "hnLink": "https://news.ycombinator.com/item?id=50855800",
+      "sourceUrl": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "area": "Cybersecurity",
+      "verificationStatus": "PARTIALLY VERIFIED",
+      "confidence": "High",
+      "notes": "Ars Technica (Dec 10) and the UK NCSC advisory (Dec 9) confirm CVE-2026-142748 ('NemesIIS', IIS ASP.NET/.NET Framework RCE) is under active mass exploitation by dozens of adversaries, with NCSC urging immediate patching - patch IIS/.NET servers now. HN comment sub-claims (CVE-2026-105519 IIS zero-day, Xero outage) were not independently checked and remain unconfirmed."
+    },
+    {
+      "hnItemId": 50855832,
+      "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
+      "hnLink": "https://news.ycombinator.com/item?id=50855832",
+      "sourceUrl": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
       "area": "DevOps",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "David Buchanan's technical blog confirms Sony Alpha 7 IV has unauthenticated one-wire serial bootloader backdoor in BootROM, EOL kernel 4.9, no secure boot chain, and shared encryption keys across models."
-    },
-    {
-      "hnItemId": 50856041,
-      "title": "Show HN: [ccbuild] A C++ build system where your build scripts are C++",
-      "hnLink": "https://news.ycombinator.com/item?id=50856041",
-      "sourceUrl": "https://github.com/aniket-ray/ccbuild",
-      "area": "Developer Tools",
-      "verificationStatus": "VERIFIED",
-      "confidence": "High",
-      "notes": "GitHub repo exists with MIT license, uses Ninja backend, allows writing build scripts in C++ (build.cc) with type safety and IDE autocompletion. Early stage (7 stars, 40 open issues)."
+      "notes": "NGINX community blog post (Buu Lam) confirms the author gave an AI agent a few lines of prompt and it stood up a 3-node Kubernetes cluster with NGINX Gateway Fabric, DNS/IPAM entries and a live status page. Good demo of agentic DevOps - and a reminder to review agent-generated manifests before applying. 60 points, 52 comments."
     }
   ]
 }
