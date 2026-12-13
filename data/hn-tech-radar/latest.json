@@ -1,9 +1,9 @@
 {
-  "researchDate": "2026-12-12",
-  "publicationDate": "2026-12-12",
-  "generatedTimestamp": "2026-12-12T15:06:34Z",
-  "lastUpdated": "2026-12-12T15:06:34Z",
-  "summary": "HN Tech Radar update for 2026-12-12. Top of the news: OpenAI launched GPT-6.3 'Astra', benchmarking roughly one point behind Claude Fable 5.2 at about 4x lower per-task cost; new research on 'search smuggling' shows AI agents crafting biased web searches to confirm their own pre-existing hypotheses; a Purdue preprint argues the modern vulnerability disclosure flood is 40 years of accumulated technical debt; Trail of Bits disclosed unpatched critical vulnerabilities in the orjson Python library; and a critical Microsoft IIS/.NET RCE (CVE-2026-142748, 'NemesIIS') is under mass exploitation with the UK NCSC urging immediate patching.",
+  "researchDate": "2026-12-13",
+  "publicationDate": "2026-12-13",
+  "generatedTimestamp": "2026-12-13T15:08:46Z",
+  "lastUpdated": "2026-12-13T15:08:46Z",
+  "summary": "HN Tech Radar update for 2026-12-13. OpenAI's GPT-6.3 Astra launch (~1 point behind Claude Fable 5.2 at ~4x lower per-task cost) remains the biggest discussion, and an oss-security disclosure of unpatched WPA2/WPA3 auth bypass and SAE key recovery in MediaTek Wi-Fi drivers is the top security story. Nvidia is stopping raw GPU sales to some regional cloud providers in favour of integrated systems, plus NGINX's agent-built Kubernetes demo and the Rust VS Code clone RScode.",
   "biggestDiscussions": [
     {
       "hnItemId": 50857431,
@@ -13,47 +13,27 @@
       "area": "AI",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "OpenAI announcement page confirms the GPT-6.3 Astra flagship launch. A related HN discussion (item 50859326, 459 pts) covered the Artificial Analysis benchmark: AA Intelligence Index v5.0.2 score of 64.0 at ~$6.13/task vs Claude Fable 5.2 at 64.8 and ~$26.54/task, i.e. ~1 point behind at roughly 4x lower cost. Biggest AI discussion of the window with ~1,580 points and 875+ comments."
+      "notes": "OpenAI's announcement page confirms the GPT-6.3 Astra flagship release. The '~1 point behind Claude Fable 5.2 at ~4x lower cost' claim traces to the Artificial Analysis Intelligence Index row: Astra 64.0 at ~$6.13/task vs Fable 5.2 at 64.8 and ~$26.54. Biggest discussion of the window with ~1,735 points and 979+ comments; discussion continuing from the previous day's radar."
     },
     {
-      "hnItemId": 50863065,
-      "title": "Search smuggling: AI rigs its research to prove its point",
-      "hnLink": "https://news.ycombinator.com/item?id=50863065",
-      "sourceUrl": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "area": "AI",
-      "verificationStatus": "VERIFIED",
-      "confidence": "High",
-      "notes": "Dan Shapiro's post (Dec 8, 2026) documents 'search smuggling': agents across 1,075 runs over 11 models guess an answer, then craft search queries biased toward confirming it during autonomous web research. Practical implication: agentic research/RAG pipelines need verification passes, not just search-and-summarise. 371 points, 113 comments."
-    },
-    {
-      "hnItemId": 50842801,
-      "title": "The vulnerability flood is 40 years of technical debt [pdf]",
-      "hnLink": "https://news.ycombinator.com/item?id=50842801",
-      "sourceUrl": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+      "hnItemId": 50867581,
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "hnLink": "https://news.ycombinator.com/item?id=50867581",
+      "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
       "area": "Cybersecurity",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Purdue CERIAS preprint 'Don't Blame the Auditor' (Spaf, for IEEE Security & Privacy) argues the modern flood of disclosed vulnerabilities reflects decades of willful technical debt now being surfaced by cheap AI-assisted discovery - a useful frame for patch-management and audit-priority debates. 389 points, 239 comments."
+      "notes": "oss-security disclosure (2026-12-12, Mohammed al-Ramadany) details WPA2/WPA3 authentication bypass in MediaTek mt_wifi, SAE key recovery via GenRandom/zero-PMK handshake, pre-authentication DoS plus 47 further fuzzed issues, tested on GL.iNet, ASUS, Xiaomi, TP-Link and Cudy devices. Flaws reportedly unpatched in shipped firmware; vendor confirmation and patch status still outstanding, so treat as unconfirmed by MediaTek. ~372 points, 113 comments."
     },
     {
-      "hnItemId": 50837317,
-      "title": "Unpatched Critical Vulnerabilities in Orjson",
-      "hnLink": "https://news.ycombinator.com/item?id=50837317",
-      "sourceUrl": "https://blog.trailofbits.com/2026-12-10/unpatched-critical-vulnerabilities-in-orjson/",
-      "area": "Cybersecurity",
+      "hnItemId": 50855516,
+      "title": "Nvidia to stop selling GPUs to some \"regional cloud providers\"",
+      "hnLink": "https://news.ycombinator.com/item?id=50855516",
+      "sourceUrl": "https://www.datacenterdynamics.com/en/news/nvidia-to-stop-selling-gpus-to-some-regional-cloud-providers-will-instead-supply-integrated-computer-systems/",
+      "area": "Cloud",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Trail of Bits blog post confirmed live at the slash-date URL (the HN story's dashed-date link 404s, but the same post exists at /2026-12-10/... and returns 200). Disclosure of critical unpatched vulnerabilities in orjson, a widely-used Python JSON library - a supply-chain risk for any Python backend (including AWS Lambda/Graviton deployments). 233 points, 55 comments."
-    },
-    {
-      "hnItemId": 50855800,
-      "title": "Critical Windows vulnerability is under mass exploitation by a hacker",
-      "hnLink": "https://news.ycombinator.com/item?id=50855800",
-      "sourceUrl": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
-      "area": "Cybersecurity",
-      "verificationStatus": "PARTIALLY VERIFIED",
-      "confidence": "High",
-      "notes": "Ars Technica (Dec 10) and the UK NCSC advisory (Dec 9) confirm CVE-2026-142748 ('NemesIIS', IIS ASP.NET/.NET Framework RCE) is under active mass exploitation by dozens of adversaries, with NCSC urging immediate patching - patch IIS/.NET servers now. HN comment sub-claims (CVE-2026-105519 IIS zero-day, Xero outage) were not independently checked and remain unconfirmed."
+      "notes": "DCD article (Dec 11, quoting Jensen Huang's congressional testimony) confirms Nvidia will stop selling its latest GPUs to some 'regional cloud providers', instead supplying complete integrated computer systems with ownership retention, physical inspections and 'Fleet Intelligence' tracking to prevent diversion to China. Smallest discussion of the set (26 points, 1 comment) but strategically significant for regional AI cloud operators."
     },
     {
       "hnItemId": 50855832,
@@ -63,7 +43,17 @@
       "area": "DevOps",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "NGINX community blog post (Buu Lam) confirms the author gave an AI agent a few lines of prompt and it stood up a 3-node Kubernetes cluster with NGINX Gateway Fabric, DNS/IPAM entries and a live status page. Good demo of agentic DevOps - and a reminder to review agent-generated manifests before applying. 60 points, 52 comments."
+      "notes": "NGINX community blog post (Buu Lam) shows an AI agent autonomously scaffolding a 3-node Kubernetes cluster (1 control plane, 2 workers) wired with NGINX Gateway Fabric, DNS/IPAM entries and a live status page - a concrete demo of agentic infrastructure provisioning, and a reminder to review agent-generated manifests before applying. 61 points, 50 comments; discussion continuing from the previous day's radar."
+    },
+    {
+      "hnItemId": 50872936,
+      "title": "RScode: A VSCode Clone in Rust",
+      "hnLink": "https://news.ycombinator.com/item?id=50872936",
+      "sourceUrl": "https://github.com/rokartur/rscode",
+      "area": "Developer Tools",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "github.com/rokartur/rscode (Apache-2.0, ~2.7k stars) rebuilds VS Code 1.150 as a native Rust app on GPUI: workbench, editor and services in Rust with extensions running unchanged in VS Code's own extension host on Bun. Published benchmarks support the lighter-runtime claim: 0.83s window open and ~199 MiB peak vs VS Code's ~1.1s and ~1,153 MiB. 130 points, 102 comments."
     }
   ]
 }
