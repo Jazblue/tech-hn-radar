@@ -1,59 +1,59 @@
 {
-  "researchDate": "2026-12-13",
-  "publicationDate": "2026-12-13",
-  "generatedTimestamp": "2026-12-13T15:08:46Z",
-  "lastUpdated": "2026-12-13T15:08:46Z",
-  "summary": "HN Tech Radar update for 2026-12-13. OpenAI's GPT-6.3 Astra launch (~1 point behind Claude Fable 5.2 at ~4x lower per-task cost) remains the biggest discussion, and an oss-security disclosure of unpatched WPA2/WPA3 auth bypass and SAE key recovery in MediaTek Wi-Fi drivers is the top security story. Nvidia is stopping raw GPU sales to some regional cloud providers in favour of integrated systems, plus NGINX's agent-built Kubernetes demo and the Rust VS Code clone RScode.",
+  "researchDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "generatedTimestamp": "2026-12-16T15:08:43Z",
+  "lastUpdated": "2026-12-16T15:08:43Z",
+  "summary": "HN Tech Radar update for 2026-12-16. DeepSeek's V4.1-Flash-1214 open-weight release (763B params, MIT license, co-trained on Ascend 950DT) leads the biggest discussion, and HashiCorp's HCP Terraform was suspended over the weekend after a confirmed unauthorized-access incident (bulletin HCSEC-2026-64), with service restored 15 Dec. Also: a Microsoft-confirmed multi-region Azure Storage outage (root-caused to Host Agent memory corruption), an iOS sandbox-escape zero-day released publicly after five months of Apple non-response, and a growing report that GitHub Sponsors is failing to pay open-source maintainers.",
   "biggestDiscussions": [
     {
-      "hnItemId": 50857431,
-      "title": "GPT-6.3 Astra",
-      "hnLink": "https://news.ycombinator.com/item?id=50857431",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "hnItemId": 50889013,
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "hnLink": "https://news.ycombinator.com/item?id=50889013",
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/updates/",
       "area": "AI",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "OpenAI's announcement page confirms the GPT-6.3 Astra flagship release. The '~1 point behind Claude Fable 5.2 at ~4x lower cost' claim traces to the Artificial Analysis Intelligence Index row: Astra 64.0 at ~$6.13/task vs Fable 5.2 at 64.8 and ~$26.54. Biggest discussion of the window with ~1,735 points and 979+ comments; discussion continuing from the previous day's radar."
+      "notes": "DeepSeek's API docs updates page confirms the DeepSeek-V4.1-Flash-1214 release entry: co-trained on NVIDIA GPUs + Ascend 950DT, synced to web/app/API, access still via 'deepseek-flash', with performance gains vs the Flash-1017 build. Hugging Face repo deepseek-ai/DeepSeek-V4.1-Flash-1214 (MIT license, 763B params) plus VentureBeat's Dec 14, 2026 coverage confirm open-weights status. Largest discussion of the window with 2349 points and 1001 comments, including active practitioner benchmarking of inference speed/cost."
     },
     {
-      "hnItemId": 50867581,
-      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
-      "hnLink": "https://news.ycombinator.com/item?id=50867581",
-      "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-      "area": "Cybersecurity",
-      "verificationStatus": "VERIFIED",
-      "confidence": "High",
-      "notes": "oss-security disclosure (2026-12-12, Mohammed al-Ramadany) details WPA2/WPA3 authentication bypass in MediaTek mt_wifi, SAE key recovery via GenRandom/zero-PMK handshake, pre-authentication DoS plus 47 further fuzzed issues, tested on GL.iNet, ASUS, Xiaomi, TP-Link and Cudy devices. Flaws reportedly unpatched in shipped firmware; vendor confirmation and patch status still outstanding, so treat as unconfirmed by MediaTek. ~372 points, 113 comments."
-    },
-    {
-      "hnItemId": 50855516,
-      "title": "Nvidia to stop selling GPUs to some \"regional cloud providers\"",
-      "hnLink": "https://news.ycombinator.com/item?id=50855516",
-      "sourceUrl": "https://www.datacenterdynamics.com/en/news/nvidia-to-stop-selling-gpus-to-some-regional-cloud-providers-will-instead-supply-integrated-computer-systems/",
+      "hnItemId": 50880412,
+      "title": "Global Azure Outage",
+      "hnLink": "https://news.ycombinator.com/item?id=50880412",
+      "sourceUrl": "https://azure.status.microsoft/en-us/status",
       "area": "Cloud",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "DCD article (Dec 11, quoting Jensen Huang's congressional testimony) confirms Nvidia will stop selling its latest GPUs to some 'regional cloud providers', instead supplying complete integrated computer systems with ownership retention, physical inspections and 'Fleet Intelligence' tracking to prevent diversion to China. Smallest discussion of the set (26 points, 1 comment) but strategically significant for regional AI cloud operators."
+      "notes": "Microsoft's official Post Incident Review (tracking YG6T-SK8) confirms a multi-region Azure Storage outage, Dec 13 17:20 UTC to Dec 14 04:30 UTC 2026, caused by Host Agent (RDAgent) memory corruption, with cascading impact on VMs and databases and no evidence of a cybersecurity event. Precision note: the incident was multi-region Azure Storage infrastructure, not the full Azure platform; mitigation completed 04:30 UTC Dec 14. 270 points, 64 comments."
     },
     {
-      "hnItemId": 50855832,
-      "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
-      "hnLink": "https://news.ycombinator.com/item?id=50855832",
-      "sourceUrl": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
+      "hnItemId": 50906571,
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "hnLink": "https://news.ycombinator.com/item?id=50906571",
+      "sourceUrl": "https://github.com/lostfnm/hotd0g",
+      "area": "Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "github.com/lostfnm/hotd0g exists (created Dec 11, 2026, ~1.7k stars): a sandbox-escape zero-day for iOS 15.0-27.3 RC via a siriactionsd + PhotosFileProvider chain; the README's 'Notes to Apple' states the bug was reported Jul 24, 2026 and stalled ~5 months before public release (nuance: Apple's fall-2026 fix estimate lapsed rather than Apple never responding). Exploitation requires a locally installed malicious app - no remote/zero-click delivery. As of Dec 16, no Apple security advisory mentions hotd0g. Corroborated by The Register, AppleInsider and MacRumors. 2369 points, 1176 comments."
+    },
+    {
+      "hnItemId": 50889233,
+      "title": "HashiCorp HCP Terraform is still down after the weekend",
+      "hnLink": "https://news.ycombinator.com/item?id=50889233",
+      "sourceUrl": "https://status.hashicorp.com",
       "area": "DevOps",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "NGINX community blog post (Buu Lam) shows an AI agent autonomously scaffolding a 3-node Kubernetes cluster (1 control plane, 2 workers) wired with NGINX Gateway Fabric, DNS/IPAM entries and a live status page - a concrete demo of agentic infrastructure provisioning, and a reminder to review agent-generated manifests before applying. 61 points, 50 comments; discussion continuing from the previous day's radar."
+      "notes": "HashiCorp's official status page confirms a critical-impact incident - 'HashiCorp has identified unauthorized access within the HCP Terraform environment' - opened Dec 9, 2026, with services suspended for security hardening (bulletin HCSEC-2026-64). A Dec 11 update confirms a small subset of customers was impacted and notified directly. Restoration was in progress Dec 14 and completed Dec 15, 2026 - consistent with the Dec 14 'still down after the weekend' story. The 'breach affecting customers' sub-claim is confirmed by HashiCorp's own status page, not just a community thread. 718 points, 440 comments."
     },
     {
-      "hnItemId": 50872936,
-      "title": "RScode: A VSCode Clone in Rust",
-      "hnLink": "https://news.ycombinator.com/item?id=50872936",
-      "sourceUrl": "https://github.com/rokartur/rscode",
+      "hnItemId": 50888574,
+      "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "hnLink": "https://news.ycombinator.com/item?id=50888574",
+      "sourceUrl": "https://tadhglewis.dev/github-sponsors-not-paid/",
       "area": "Developer Tools",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "github.com/rokartur/rscode (Apache-2.0, ~2.7k stars) rebuilds VS Code 1.150 as a native Rust app on GPUI: workbench, editor and services in Rust with extensions running unchanged in VS Code's own extension host on Bun. Published benchmarks support the lighter-runtime claim: 0.83s window open and ~199 MiB peak vs VS Code's ~1.1s and ~1,153 MiB. 130 points, 102 comments."
+      "notes": "tadhglewis.dev/github-sponsors-not-paid/ (published Dec 14, 2026 by Tadhg Lewis) exists and matches the summary: A$5,553+ tracked across 13+ maintainers unpaid or paid very late due to accounts stuck in manual-payout mode, cross-referenced with GitHub community discussions (#180328, #187512, #208563). GitHub publicly acknowledged the post on HN (item 50896370) with 'follow up as we learn more' but has not confirmed the underlying amounts - the A$5,553 figure is the maintainer's own tally, described as 'on the very low end'. 1769 points, 280 comments."
     }
   ]
 }
