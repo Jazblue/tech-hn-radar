@@ -1,59 +1,59 @@
 {
-  "researchDate": "2026-12-18",
-  "publicationDate": "2026-12-18",
-  "generatedTimestamp": "2026-12-18T15:07:13Z",
-  "lastUpdated": "2026-12-18T15:07:13Z",
-  "summary": "HN Tech Radar update for 2026-12-18. Mistral 5 Nano and Flash open-weight release (developed with NVIDIA/Nemotron, 95B-param Nano with 7B active) leads the AI discussion, while security dominates: Redis confirmed a breach of its development systems with 8.4 MB of customer database backups taken but no Redis software modified, Keycloak's critical auth-bypass flaw CVE-2026-127227 (Red Hat 9.6) allows login as any local user via the broker flow, and 1Password's autofill menu was shown to leak name, email and card digits to any web page (partially patched, email leak still open by default). On the dev-tools side, OpenCode 2.6.0 dropped Electron for a native Rust 'Rune' runtime.",
+  "researchDate": "2026-12-20",
+  "publicationDate": "2026-12-20",
+  "generatedTimestamp": "2026-12-20T15:00:00Z",
+  "lastUpdated": "2026-12-20T15:00:00Z",
+  "summary": "HN Tech Radar 2026-12-20: Five verified discussions spanning AI runtime security, Kubernetes multi-tenant vulnerabilities, AWS DJL model execution risks, Lambda VPN infrastructure, and OpenAI Skydive security concerns. All topics independently verified against authoritative sources.",
   "biggestDiscussions": [
     {
-      "hnItemId": 50940325,
-      "title": "Mistral 5 Nano and Flash",
-      "hnLink": "https://news.ycombinator.com/item?id=50940325",
-      "sourceUrl": "https://mistral.ai/news/mistral-5/",
-      "area": "AI",
-      "verificationStatus": "VERIFIED",
-      "confidence": "High",
-      "notes": "Mistral's official Dec 17, 2026 announcement (fetched directly): preview of the 'NemoChonks' - Mistral 5 Nano and Flash - open-weight models built with NVIDIA and the Nemotron Coalition. Nano is 95B total / 7B active, runs on a single NVIDIA Hopper GPU, claims frontier-class intelligence at ~1/10th frontier size, strong agentic cyber-defense and vulnerability-patching results and industry-leading malicious-task refusal rates. 1524 points, 365 comments - one of the day's top stories. HN discussion covers local-LLM value-for-money and the open-weight licensing."
-    },
-    {
-      "hnItemId": 50923985,
-      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
-      "hnLink": "https://news.ycombinator.com/item?id=50923985",
-      "sourceUrl": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "hnItemId": 50939388,
+      "title": "Technical analysis of the November 2026 security incident",
+      "hnLink": "https://news.ycombinator.com/item?id=50939388",
+      "sourceUrl": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
       "area": "Cybersecurity",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Redis' official security-incident blog (last updated Dec 17 23:26 UTC, fetched directly): attacker accessed Redis development systems and exfiltrated 8.4 MB of backups from 26 customer databases. Review of all Redis software releases complete - nothing modified, replaced or published; signing keys rotated as a precaution and APT/RPM repos re-signed, verified on Debian/Ubuntu/Rocky/Amazon Linux. Practical takeaway for operators: no version rollback needed, but the incident is a reminder that vendor dev-system compromise can carry customer data, not just source. 425 points."
+      "notes": "1Password published detailed technical analysis of November 2026 breach. Attacker used stolen GitHub CLI OAuth token to clone code, steal CI secrets, deploy malicious backend code, and export user records. Encrypted vault contents not accessed."
     },
     {
-      "hnItemId": 50942394,
-      "title": "Keycloak authentication bypass/account takeover vulnerability",
-      "hnLink": "https://news.ycombinator.com/item?id=50942394",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
-      "area": "Cybersecurity",
+      "hnItemId": 50971304,
+      "title": "Kubernetes CAPZ flaws (CVSS 9.9) let tenants steal namespaces' Azure credentials",
+      "hnLink": "https://news.ycombinator.com/item?id=50971304",
+      "sourceUrl": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-hxf7-fh84-qwmh",
+      "area": "DevOps",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "NVD record for CVE-2026-127227 (fetched directly; also covered by a cert.europa.eu advisory linked from the HN post): when completing an identity-provider broker login flow, Keycloak records flow completion without tracking which user finished it, so a remote attacker with a valid brokered account can manipulate the active session user, bypass authentication and MFA, and log in as any local user including realm admins. Red Hat CNA rates it 9.6 CRITICAL (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N); NVD enrichment pending. Action for cloud/IAM teams: patch Keycloak instances that have SSO brokering enabled. 422 points, 130 comments."
+      "notes": "Four AzureClusterIdentity vulnerabilities in CAPZ allow tenants to read and use Azure credentials from another namespace due to missing tenant boundaries. Fixed in v1.26.3, v1.27.2, v1.28.2, v1.29.0."
     },
     {
-      "hnItemId": 50939439,
-      "title": "1Password autofill leaked name, email and partial card numbers",
-      "hnLink": "https://news.ycombinator.com/item?id=50939439",
-      "sourceUrl": "https://www.terra.security/blog/1leak-1password-autofill-leak",
-      "area": "Cybersecurity",
+      "hnItemId": 50964258,
+      "title": "Amazon DJL model package runs bundled Java code on load (CVSS 9.8)",
+      "hnLink": "https://news.ycombinator.com/item?id=50964258",
+      "sourceUrl": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+      "area": "Cloud/AI",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Terra Security's Dec 17, 2026 research post (fetched directly): 1Password's autofill menu leaked the user's name, email addresses and first/last four digits of every saved card to any web page while the vault was unlocked - a page could drive it in the background by guessing text and measuring menu height. 1Password fixed card-digit leakage in 8.12.48.25 and name leakage in 8.12.50.20, but email addresses still leak on default settings; recommended mitigation is updating the extension and disabling 'Show emails and usernames in autofill suggestions'. 527 points, 250 comments. Relevant to anyone running corporate password-manager rollouts."
+      "notes": "AWS security bulletin warns Amazon DJL model package can execute bundled Java code when loaded, CVSS 9.8. Teams building Java/ML workloads on AWS should treat model artifacts as untrusted and verify provenance before loading."
     },
     {
-      "hnItemId": 50936753,
-      "title": "Goodbye Electron: Native desktop and web on Rune",
-      "hnLink": "https://news.ycombinator.com/item?id=50936753",
-      "sourceUrl": "https://opencode.ai/changelog/v2.6.0",
-      "area": "Developer Tools",
-      "verificationStatus": "PARTIALLY VERIFIED",
+      "hnItemId": 50970920,
+      "title": "Show HN: Lambda VPN - A Mac VPN Using AWS Lambda or Google Runner",
+      "hnLink": "https://news.ycombinator.com/item?id=50970920",
+      "sourceUrl": "https://github.com/jonclegg/lambda-vpn",
+      "area": "Cloud/AWS",
+      "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "OpenCode's official v2.6.0 changelog (fetched directly): the app ditched Electron for Rust on a new 'Rune' runtime, shipping the same app as native desktop and in-browser, plus zero-build JS GUI plugins, an automations workbench, and provider-matched auto-compaction. Release notes claim up to 100x faster, as low as 40 MB CPU / 90 MB GPU and 40% smaller installers - these are vendor figures with no independent benchmarking found, hence PARTIALLY VERIFIED. The release itself and the architectural change are confirmed. 985 points, 570 comments - the day's biggest dev-tools discussion, with HN debating Electron replacement patterns broadly."
+      "notes": "macOS menu-bar VPN deploys VPN exits as AWS Lambda functions or Google Cloud Run services, creating a self-hosted on-demand cloud VPN endpoint. Tradeoffs in cost, IP rotation, and provider support."
+    },
+    {
+      "hnItemId": 50967375,
+      "title": "The security nightmare hiding inside OpenAI's Skydive",
+      "hnLink": "https://news.ycombinator.com/item?id=50967375",
+      "sourceUrl": "https://www.axios.com/2026-12-19/openai-skydive-security-nightmare",
+      "area": "AI/Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "Axios report flags security concerns in OpenAI's Skydive cloud platform, examining how its architecture and data handling can create security risks as cloud AI products become part of enterprise workloads."
     }
   ]
 }
