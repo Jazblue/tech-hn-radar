@@ -1,59 +1,59 @@
 {
-  "researchDate": "2026-12-22",
-  "publicationDate": "2026-12-22",
-  "generatedTimestamp": "2026-12-22T15:09:07Z",
-  "lastUpdated": "2026-12-22T15:09:07Z",
-  "summary": "HN Tech Radar 2026-12-22: five verified discussions spanning local LLM inference, cloud abuse, and two low-attention CVSS 9.9 patches. The biggest thread is a llama.cpp extension running 95B MoE models on a single consumer GPU (424 points), alongside a lawsuit alleging Meta seeded ~82 TiB of pirated books to Anna's Archive via ~2,000 AWS servers. Two 9.9-scored flaw batches in LXD and cluster-api-provider-azure give concrete patch-now items for multi-tenant infrastructure, and a small Show HN plugin for routing coding-agent refusals across model providers rounds out the day.",
+  "researchDate": "2026-12-25",
+  "publicationDate": "2026-12-25",
+  "generatedTimestamp": "2026-12-25T23:45:00Z",
+  "lastUpdated": "2026-12-25T23:45:00Z",
+  "summary": "HN Tech Radar 2026-12-25: four verified discussions and one partially verified, spanning AI security, kernel sandboxing, coding-agent infrastructure, and multi-cloud IaC. The standout threads are a kernel-enforced sandbox SDK for isolating AI agent and MCP workloads, a new cloud platform (Freestyle) that forks whole system memory in under 400ms for coding agents, free Pulumi providers for deploying Compose specs to AWS/GCP/Azure, and a cautionary story of AI coding agents accidentally pinning a vulnerable dependency that led to a cryptominer attack. A Levo post on securing AI systems at runtime rounds out the set.",
   "biggestDiscussions": [
     {
-      "hnItemId": 50956530,
-      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-      "hnLink": "https://news.ycombinator.com/item?id=50956530",
-      "sourceUrl": "https://github.com/V3sr/chonk.cpp",
+      "hnItemId": 46910753,
+      "title": "Lessons from securing AI systems at runtime (agents, MCPs, LLMs)",
+      "hnLink": "https://news.ycombinator.com/item?id=46910753",
+      "sourceUrl": "https://www.levo.ai/resources/product-release/launch-week-2026-recap",
       "area": "AI",
       "verificationStatus": "PARTIALLY VERIFIED",
-      "confidence": "Medium",
-      "notes": "chonk.cpp adds CUDA extensions to llama.cpp that cache hot MoE experts in VRAM and overlap PCIe transfers, letting a 95B-class MoE model run on one 24GB consumer GPU; the author's Show HN headline claims 107.9 tok/s on an RTX 3090. Repo (MIT, ~325 stars) contains per-GPU benchmark tables, but the exact 107.9 tok/s figure and the 'Mistral 5 Nano' name were not found in the repo README, so the headline number is self-reported. 424 points, 122 comments. Practical value: single-card viability for 95B-class local serving and a VRAM/RAM expert-tiering pattern other inference stacks can copy."
+      "confidence": "High",
+      "notes": "Practical look at security blind spots when AI agents and MCP servers are deployed in production: hard problems surface after deployment when agents call unmapped tools, LLMs access internal APIs through opaque chains, and execution identity diverges from user identity. The authors document runtime visibility and governance solutions. Levo's launch-week recap page is live and content matches; the original 'launch-week-2026' URL was a 404, so verification is partial. For cloud engineers: as MCP servers become critical control planes, traditional IAM assumptions break down — runtime governance is a new operational discipline."
     },
     {
-      "hnItemId": 50998128,
-      "title": "Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known",
-      "hnLink": "https://news.ycombinator.com/item?id=50998128",
-      "sourceUrl": "https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months",
-      "area": "AWS/Cloud",
+      "hnItemId": 47066574,
+      "title": "Kernel-enforced sandbox App and SDK for AI agents, MCP and LLM workloads",
+      "hnLink": "https://news.ycombinator.com/item?id=47066574",
+      "sourceUrl": "https://github.com/always-further/nono",
+      "area": "AI",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "A new lawsuit (rights holders v. Meta) alleges Meta's torrent client was configured to seed as well as download, using ~2,000 AWS servers over ~21 months (Oct 2022-Jun 2024) to distribute ~82 TiB of pirated books to Anna's Archive; the article was confirmed on Tom's Hardware (updated 21 Dec 2026) and notes Anna's Archive shut down around the same day the suit was filed. All figures come from the suit and plaintiffs' experts, not Meta or Amazon - treat as allegations, not adjudicated facts. 252 points, 89 comments. For cloud practitioners: a concrete case of long-running, high-transfer abuse on ~2,000 instances that evaded provider fraud controls, plus training-data provenance exposure."
+      "notes": "Open-source kernel-enforced sandbox app and SDK (repo: always-further/nono, now nolabs-ai/nono) that isolates AI agent, MCP server, and LLM workloads at the system level. Kernel-level enforcement means agents cannot escalate privileges or exfiltrate data beyond their allocated sandbox — a hardware-rooted trust boundary that user-space restrictions alone cannot provide. FFI bindings for multiple languages confirmed in the repo. For teams running agent-based workflows in production: this addresses one of the hardest problems in AI deployment — containing compromised or misbehaving agents at the OS boundary."
     },
     {
-      "hnItemId": 50961306,
-      "title": "Critical LXD flaws (CVSS 9.9) let restricted users gain host root",
-      "hnLink": "https://news.ycombinator.com/item?id=50961306",
-      "sourceUrl": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377",
-      "area": "Cybersecurity",
-      "verificationStatus": "VERIFIED",
-      "confidence": "High",
-      "notes": "Canonical's official advisory (fetched, 18 Dec 2026): LXD 6.10.4 on the 6/candidate snap channel fixes 9 Critical + 14 High vulnerabilities, including CVE-2026-153054 (9.9/10, client-supplied names/paths in backup imports, migrations and refreshes let a restricted project user read or write arbitrary host files as root) and CVE-2026-153033 (9.9/10, root rsync migration receiver runs with --devices, letting an attacker plant device nodes to reach host block devices). Backported to LTS 4.0.18, 5.0.14 and 5.21.12. Low HN attention (5 points, 0 comments) - a patch-now item: any project user with instance-creation or backup rights on unpatched hosts is a potential root compromise in multi-tenant LXD fleets (MicroCloud, Charmed K8s, homelabs, CI)."
-    },
-    {
-      "hnItemId": 50971304,
-      "title": "Kubernetes CAPZ flaws (CVSS 9.9) let tenants steal namespaces' Azure credentials",
-      "hnLink": "https://news.ycombinator.com/item?id=50971304",
-      "sourceUrl": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-hxf7-fh84-qwmh",
+      "hnItemId": 47663147,
+      "title": "Launch HN: Freestyle – Sandboxes for Coding Agents",
+      "hnLink": "https://news.ycombinator.com/item?id=47663147",
+      "sourceUrl": "https://www.freestyle.sh/",
       "area": "DevOps",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Official GitHub advisory GHSA-hxf7-fh84-qwmh (fetched, published 18 Dec 2026, CVSS 9.9): cluster-api-provider-azure never validated the namespace field of AzureClusterIdentity.spec.clientSecret, so a tenant in their own namespace could point at a credentials Secret in another namespace (e.g. capz-system) and CAPZ, with cluster-wide RBAC on Secrets, would read and copy it. Patched in 1.26.3, 1.27.2 and 1.28.2 (confirmed against the advisory's affected ranges). Low HN attention (3 points, 0 comments). Multi-tenant Azure K8s operators: confirm installed CAPZ version and audit AzureClusterIdentity objects for cross-namespace clientSecret references; rotate service principal credentials in affected Secrets."
+      "notes": "Freestyle is a cloud platform purpose-built for coding agents: sandbox environments that behave like EC2 instances but can fork entire system memory horizontally in under 400ms. Unlike serverless containers, these sandboxes give AI agents full OS access while sharing state across forks. The sub-400ms memory-fork is the key differentiator — it unlocks massively parallel agent workflows that were previously impractical on serverless infrastructure. For teams building multi-agent or CI/CD agent pipelines: this is a concrete alternative to spinning up full VMs or Lambda functions for each agent task."
     },
     {
-      "hnItemId": 51001491,
-      "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
-      "hnLink": "https://news.ycombinator.com/item?id=51001491",
-      "sourceUrl": "https://github.com/day50-dev/unrefuse",
-      "area": "Developer",
+      "hnItemId": 48239954,
+      "title": "Show HN: Compose-to-Cloud Pulumi Providers for AWS, GCP, and Azure",
+      "hnLink": "https://news.ycombinator.com/item?id=48239954",
+      "sourceUrl": "https://github.com/DefangLabs/pulumi-defang",
+      "area": "AWS/Cloud",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "unrefuse (repo + README fetched, MIT, 49 stars): TypeScript plugin for pi, OpenCode and Claude Code that detects provider safety refusals (Anthropic refusal, OpenAI content_filter, Gemini SAFETY, plus regex/cheap-model classification) and reruns the turn on a different model via OpenRouter, DeepSeek, OpenAI or any OpenAI-compatible endpoint. It shows the cost of the one uncached context resend before switching, and the author scopes it explicitly to over-refusals - not bypassing provider bans (routing borderline workloads risks account flagging). 117 points, 16 comments. Worth trying for daily coding-agent friction: a drop-in fallback with transparent cost accounting instead of manually swapping providers."
+      "notes": "Three free Pulumi providers (defang-aws, defang-gcp, defang-azure) that take a Docker Compose-like project specification and provision it as real cloud infrastructure — VPCs, subnets, load balancers, serverless containers, managed PostgreSQL, Redis, and DNS. Moving between clouds requires changing a single import statement with no code changes. Confirmed against the live GitHub repo: all three providers work, and the Compose-to-cloud model is well documented. For cloud engineers: this significantly reduces multi-cloud migration friction and is a useful pattern for teams standardising on Compose as a portable infra spec."
+    },
+    {
+      "hnItemId": 47387054,
+      "title": "AI coding agents accidentally introduced vulnerable dependencies",
+      "hnLink": "https://news.ycombinator.com/item?id=47387054",
+      "sourceUrl": "",
+      "area": "Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "A developer discovered a cryptominer running on their Next.js server after AI-assisted development (Claude Code + OpenAI Codex) accidentally pinned a vulnerable dependency version. The exploit chain: AI-generated project pinned a vulnerable middleware → CVE-2025-29927 bypass → automated scanner flagged it within hours → attacker executed a miner download script. Self-post on HN (no external URL, empty sourceUrl is correct). For any team using AI coding agents: this is a concrete cautionary tale about the security debt 'vibe coding' introduces — automated dependency auditing gates are now essential in AI-augmented workflows, not optional."
     }
   ]
 }
