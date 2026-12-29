@@ -1,0 +1,59 @@
+{
+  "researchDate": "2026-12-28",
+  "publicationDate": "2026-12-28",
+  "generatedTimestamp": "2026-12-28T15:26:51Z",
+  "lastUpdated": "2026-12-28T15:26:51Z",
+  "summary": "This edition covers Epoch AI's finding that laptop-sized open-weight models now reach frontier-level capability on an ~11-month lag, a disputed 'Umber Finch' hidden device-check module in Claude Desktop confirmed by an Anthropic engineer, the critical Proxmox VE root-escalation CVE-2026-157312 (also covered in the 2026-12-27 edition), a 2-day-plus Ansible Galaxy registry outage, and a single-developer claim of up to 2.8x battery-life gains on M4 Max Linux. Three of five topics are verified against primary sources; two are partially verified.",
+  "biggestDiscussions": [
+    {
+      "hnItemId": 51080837,
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "hnLink": "https://news.ycombinator.com/item?id=51080837",
+      "sourceUrl": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "area": "AI",
+      "verificationStatus": "PARTIALLY VERIFIED",
+      "confidence": "Medium",
+      "notes": "Addy Osmani (Anthropic, Claude Code) confirmed on X (Dec 27) that the hidden encrypted 'Umber Finch' device-check module in Claude Desktop was a test to catch account farms/resellers, that it did not read chats, and that it was switched off and removed from latest app versions per third-party checks. The 'trojan' framing is the submitter's, not Osmani's, and Osmani later said he was not involved in the changes. Technical detail rests on a single third-party analysis (LiteLoaderCC, with stated motives); no official Anthropic statement or CVE. 2042 points, 574 comments. Practical lesson: audit what AI agent tooling can touch on workstations — credentials, repos, egress — and scope agent credentials."
+    },
+    {
+      "hnItemId": 51062875,
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "hnLink": "https://news.ycombinator.com/item?id=51062875",
+      "sourceUrl": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "area": "AI",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "Epoch AI data insight (Avery Yen, published 2026-12-22) at the linked URL: since Jan 2024, open-weight models fitting a ~48GB laptop (<40B params) took 11.2 months on average to match frontier ECI scores, with measured laptop runs of the top open models. 1191 points, 472 comments. Implication: Ollama-class local/self-hosted inference is approaching frontier quality, changing the cost/data-residency math versus frontier API calls for cloud engineers."
+    },
+    {
+      "hnItemId": 51063954,
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "hnLink": "https://news.ycombinator.com/item?id=51063954",
+      "sourceUrl": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "area": "Cybersecurity",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "NVD confirms CVE-2026-157312: integer overflow in init_spiceterm() in spiceterm before 3.4.3; a user with VM.Console permission can send unclamped terminal dimensions via the SPICE console and execute commands as root on the host. CVSS 9.9, fixed in spiceterm 3.4.3, no in-the-wild exploitation reported. 221 points, 102 comments. Also covered in the 2026-12-27 edition; kept for readers who missed it and because many self-hosted Proxmox builds are likely still unpatched."
+    },
+    {
+      "hnItemId": 51079983,
+      "title": "Ansible Galaxy down over 24 hours, no ETA for recovery",
+      "hnLink": "https://news.ycombinator.com/item?id=51079983",
+      "sourceUrl": "https://status.ansible.community",
+      "area": "DevOps",
+      "verificationStatus": "VERIFIED",
+      "confidence": "High",
+      "notes": "Linked status page shows an active incident 'Ansible Galaxy is down' opened 12/26/2026 11:30 AM, still unresolved with no ETA as of 12/28, matching the 'down over 24 hours, no ETA' summary. Caveat: status.ansible.community is community-maintained, not an official Red Hat page, so it is authoritative for the claim as worded. 195 points, 82 comments. Practical lesson: pin/vendor Ansible collections, cache them, or install from git so production automation never depends on the live registry."
+    },
+    {
+      "hnItemId": 51080048,
+      "title": "M4 Max on Linux: up to 2.8x the battery life",
+      "hnLink": "https://news.ycombinator.com/item?id=51080048",
+      "sourceUrl": "https://axxzywastaken.github.io/aurora-feed/",
+      "area": "Developer",
+      "verificationStatus": "PARTIALLY VERIFIED",
+      "confidence": "Medium",
+      "notes": "Source post (updated 2026-12-28) confirms up to 2.8x improvement (11.3h -> 31.6h windowed video, 64% less power) after 18 custom battery fixes plus custom GPU driver work on a 16-inch MacBook Pro running Linux. However, the 2.8x figure is a before/after Linux comparison, not '2.8x macOS' — the only macOS comparison is idle power (~1.1-2x), so the title's macOS framing overstates it. Single-developer measurements, no independent replication. 647 points, 328 comments. Useful if running local LLM/Ollama workloads on Apple Silicon and standardising Linux dev hardware."
+    }
+  ]
+}
