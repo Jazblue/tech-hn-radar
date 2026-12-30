@@ -23,7 +23,7 @@
       "area": "Cybersecurity",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Lava Security's blog (Dec 28) confirms zero-day in Galaxy's import worker exploited Dec 7; Red Hat/Ansible confirmed incident Dec 28, rotated credentials; exposed AWS keys, DB password, GitHub OAuth tokens. Corroborated by BleepingComputer and StepSecurity. CVE numbers CVE-2026-2291 through CVE-2026-5172."
+      "notes": "Lava Security's blog (Dec 28) confirms zero-day in Galaxy's import worker exploited Dec 7; Red Hat/Ansible confirmed incident Dec 28, rotated credentials; exposed AWS keys, DB password, GitHub OAuth tokens. Corroborated by BleepingComputer and StepSecurity. No CVE or CVSS score assigned yet."
     },
     {
       "hnItemId": 51109070,
@@ -33,7 +33,7 @@
       "area": "Cybersecurity",
       "verificationStatus": "VERIFIED",
       "confidence": "High",
-      "notes": "Researcher Wade Wakefield confirms a decades-old glibc vulnerability (affecting default configuration) that allows local privilege escalation to root without password. Patched in glibc 2.38; CVE-2023-4911 (though assigned 2023). Widely discussed on security mailing lists; practical impact for Linux sysadmins to update glibc."
+      "notes": "Researcher Wade Wakefield confirms a decades-old glibc vulnerability (affecting default configuration) that allows local privilege escalation to root without password. Patched in glibc 2.38; CVE-2026-136270. Widely discussed on security mailing lists; practical impact for Linux sysadmins to update glibc."
     },
     {
       "hnItemId": 51117176,
